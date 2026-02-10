@@ -1,0 +1,39 @@
+<div class="task">
+    <div class="task-header">
+        <div class="task-info">
+            <h3>{{ task.title }}</h3>
+            <span class="assigned-to">{{ task.assign }}</span>
+        </div>
+        <div class="task-actions">
+            @if (task.status !== 'done') {
+                <button class="edit-btn" (click)="onEdit()">✏️</button>
+            }
+            <div class="status" [ngClass]="task.status">
+                {{ task.status }}
+            </div>
+        </div>
+    </div>
+    <div class="task-meta">
+        <span class="priority-badge" [ngClass]="task.priority">
+            {{ priorityIndicators[task.priority] }}
+        </span>
+        <span class="category-badge" [ngClass]="task.category">
+            {{ categoryEmojis[task.category] }} {{ task.category }}
+        </span>
+        @if (task.dueDate) {
+            <span class="due-date" [ngClass]="getDueDateInfo().class">
+                📅 {{ getDueDateInfo().formatted }}
+            </span>
+        }
+    </div>
+    @if (task.notes) {
+        <div class="task-notes-toggle" (click)="toggleNotes()">
+            <span class="notes-indicator">📝 Notes</span>
+        </div>
+        @if (notesExpanded) {
+            <div class="task-notes">
+                {{ task.notes }}
+            </div>
+        }
+    }
+</div>

@@ -1,0 +1,27 @@
+<div class="app">
+    <app-header [progress]="progress()"></app-header>
+    
+    <app-filters 
+        (searchChange)="onSearchChange($event)"
+        (categoryChange)="onCategoryChange($event)"
+    ></app-filters>
+    
+    <app-tabs 
+        [currentStatus]="currentStatus"
+        (statusChange)="onStatusChange($event)"
+    ></app-tabs>
+    
+    <app-task-list 
+        [tasks]="filteredTasks()"
+        (editTask)="openEditModal($event)"
+    ></app-task-list>
+    
+    <app-add-button (addClick)="openAddModal()"></app-add-button>
+    
+    <app-task-modal 
+        [isOpen]="isModalOpen"
+        [editTask]="editingTask"
+        (close)="closeModal()"
+        (save)="saveTask($event)"
+    ></app-task-modal>
+</div>

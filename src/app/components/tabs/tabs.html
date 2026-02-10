@@ -1,0 +1,11 @@
+<div class="tabs">
+    @for (tab of tabs; track tab.status) {
+        <div 
+            class="tab"
+            [class.active]="currentStatus === tab.status"
+            (click)="selectTab(tab.status)"
+        >
+            {{ tab.label }}
+        </div>
+    }
+</div>

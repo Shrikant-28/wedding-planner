@@ -1,0 +1,12 @@
+<div class="content">
+    @if (tasks.length === 0) {
+        <div class="no-tasks">No tasks found</div>
+    } @else {
+        @for (task of tasks; track task.id) {
+            <app-task-card 
+                [task]="task"
+                (edit)="onEditTask($event)"
+            ></app-task-card>
+        }
+    }
+</div>

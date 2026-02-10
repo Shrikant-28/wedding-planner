@@ -1,0 +1,19 @@
+<div class="filters">
+    <input 
+        type="text" 
+        class="search-bar" 
+        placeholder="🔍 Search tasks..."
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="onSearchChange()"
+    />
+    <select 
+        class="category-filter"
+        [(ngModel)]="selectedCategory"
+        (ngModelChange)="onCategoryChange()"
+    >
+        <option value="all">All Categories</option>
+        @for (cat of categories; track cat.key) {
+            <option [value]="cat.key">{{ cat.emoji }} {{ cat.label }}</option>
+        }
+    </select>
+</div>

@@ -1,0 +1,16 @@
+<header>
+    <h1>Shadi Ki Taiyari 💍</h1>
+    <p>Plan • Assign • Celebrate</p>
+    <div class="couple">
+        <div class="avatar bride"></div>
+        <div class="avatar groom"></div>
+    </div>
+    <div class="progress-container">
+        <div class="progress-text">
+            {{ progress.completed }} of {{ progress.total }} tasks completed ({{ progress.percentage }}%)
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar" [style.width.%]="progress.percentage"></div>
+        </div>
+    </div>
+</header>

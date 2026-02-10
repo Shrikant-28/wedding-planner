@@ -1,0 +1,55 @@
+@if (isOpen) {
+    <div class="modal" (click)="onClose($event)">
+        <div class="modal-content">
+            <h2>{{ title }}</h2>
+            
+            <input 
+                type="text"
+                [(ngModel)]="formData.title" 
+                placeholder="Task name"
+            />
+            
+            <input 
+                type="text"
+                [(ngModel)]="formData.assign"
+                placeholder="Assigned to"
+            />
+            
+            <label class="field-label">Due Date</label>
+            <input 
+                type="date"
+                [(ngModel)]="formData.dueDate"
+            />
+            
+            <label class="field-label">Category</label>
+            <select [(ngModel)]="formData.category">
+                @for (cat of categories; track cat.key) {
+                    <option [value]="cat.key">{{ cat.emoji }} {{ cat.label }}</option>
+                }
+            </select>
+            
+            <label class="field-label">Priority</label>
+            <select [(ngModel)]="formData.priority">
+                <option value="low">• Low</option>
+                <option value="medium">⭐ Medium</option>
+                <option value="high">⚡ High</option>
+            </select>
+            
+            <label class="field-label">Status</label>
+            <select [(ngModel)]="formData.status">
+                <option value="todo">To Do</option>
+                <option value="progress">In Progress</option>
+                <option value="done">Done</option>
+            </select>
+            
+            <label class="field-label">Notes</label>
+            <textarea 
+                [(ngModel)]="formData.notes"
+                placeholder="Add vendor details, budget, or other notes..."
+                rows="3"
+            ></textarea>
+            
+            <button (click)="onSave()">Save Task</button>
+        </div>
+    </div>
+}
